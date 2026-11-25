@@ -1,4 +1,5 @@
 
+var allMeals = [];
 function searchMeal() {
 
     var name = document.getElementById("mealName").value;
@@ -46,7 +47,8 @@ function searchMeal() {
 
         }
 
-        moreSteps(data.meals);
+       allMeals = data.meals;
+       moreSteps(allMeals);
 
     })
 
@@ -59,35 +61,56 @@ function searchMeal() {
 }
 
 
+
 function moreSteps(data) {
 
     var mealContainer =
     document.getElementById("showMeals");
 
+    var limit = parseInt(
+        document.getElementById("mealLimit").value
+    );
+
+    if (isNaN(limit) || limit < 1) {
+        limit = 5;
+    }
+
     mealContainer.innerHTML = "";
 
-    for (var a = 0; a < data.length; a++) {
+    for (var a = 0; a < limit && a < data.length; a++) {
 
         var newDiv = document.createElement("div");
 
-        
-newDiv.innerHTML =
+        newDiv.innerHTML =
 
-"<h2>Meal Name: " +
-data[a].strMeal + "</h2>" +
+        "<h2>" + data[a].strMeal + "</h2>" +
 
-"<p><b>Meal ID:</b> " +
-data[a].idMeal + "</p>" +
+        "<p>Meal ID: " + data[a].idMeal + "</p>" +
 
-"<img src='" +
-data[a].strMealThumb +
-"' width='250'>" +
+        "<img src='" + data[a].strMealThumb +
+        "' width='250'>" +
 
-"<p><b>Meal Title:</b> " +
-data[a].strMeal + "</p>" +
+        "<p><b>Meal Title:</b> " +
+        data[a].strMeal + "</p>" +
 
-"<p><b>Cooking Instructions:</b></p>" +
+        "<p><b>Cooking Instructions:</b></p>" +
 
-"<p>" +
-data[a].strInstructions +
-"</p>";
+        "<p>" + data[a].strInstructions + "</p>";
+
+        mealContainer.appendChild(newDiv);
+
+    }
+
+    if (limit < data.length) {
+
+        document.getElementById("showAllBtn").style.display =
+        "inline-block";
+
+    } else {
+
+        document.getElementById("showAllBtn").style.display =
+        "none";
+
+    }
+
+}

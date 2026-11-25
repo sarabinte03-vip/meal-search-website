@@ -53,6 +53,11 @@
     id="mealName"
     placeholder="Enter Meal Name"
 >
+<input type="number"
+id="mealLimit"
+placeholder="Number of meals"
+value="5"
+min="1">
 
 <button onclick="searchMeal()">
     Search Meal
@@ -61,6 +66,13 @@
 <h2>Meal Information</h2>
 
 <div id="showMeals">
+    <button id="showAllBtn"
+onclick="showAllMeals()"
+style="display:none;">
+
+SHOW ALL
+
+</button>
 
 </div>
 
