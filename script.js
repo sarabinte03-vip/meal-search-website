@@ -24,11 +24,32 @@ function searchMeal() {
 
 }
 
+
 function searchMeal() {
 
     var name = document.getElementById("mealName").value;
 
-    var web = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + name;
+    var mealContainer =
+    document.getElementById("showMeals");
+
+    mealContainer.innerHTML = "";
+
+    document.getElementById("showAllBtn").style.display =
+    "none";
+
+    if (name.trim() == "") {
+
+        alert("Please enter a meal name");
+
+        return;
+
+    }
+
+    mealContainer.innerHTML = "Loading meals...";
+
+    var web =
+    "https://www.themealdb.com/api/json/v1/1/search.php?s="
+    + encodeURIComponent(name);
 
     fetch(web)
 
@@ -36,16 +57,33 @@ function searchMeal() {
 
     .then(data => {
 
-        console.log(data);
-
         if (data.meals == null) {
 
-            document.getElementById("showMeals").innerHTML =
-            "No Meal Found";
+            mealContainer.innerHTML = "No Meal Found";
+
+            allMeals = [];
 
             return;
 
         }
+
+        allMeals = data.meals;
+
+        moreSteps(allMeals);
+
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+        mealContainer.innerHTML =
+        "Unable to fetch meals. Please try again.";
+
+    });
+
+}
+
 
        allMeals = data.meals;
        moreSteps(allMeals);
