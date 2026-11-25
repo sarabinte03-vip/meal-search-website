@@ -70,15 +70,24 @@ function moreSteps(data) {
 
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML =
+        
+newDiv.innerHTML =
 
-        "<h2>" + data[a].strMeal + "</h2>" +
+"<h2>Meal Name: " +
+data[a].strMeal + "</h2>" +
 
-        "<img src='" + data[a].strMealThumb +
-        "' width='250'>";
+"<p><b>Meal ID:</b> " +
+data[a].idMeal + "</p>" +
 
-        mealContainer.appendChild(newDiv);
+"<img src='" +
+data[a].strMealThumb +
+"' width='250'>" +
 
-    }
+"<p><b>Meal Title:</b> " +
+data[a].strMeal + "</p>" +
 
-}
+"<p><b>Cooking Instructions:</b></p>" +
+
+"<p>" +
+data[a].strInstructions +
+"</p>";
