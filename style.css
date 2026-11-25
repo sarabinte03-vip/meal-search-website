@@ -1,0 +1,50 @@
+
+body {
+    background-color: lightyellow;
+    text-align: center;
+    font-family: Arial;
+    margin: 0;
+}
+
+header {
+    background-color: brown;
+    color: white;
+    padding: 20px;
+}
+
+nav {
+    background-color: #333;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+main {
+    padding: 20px;
+}
+
+h2 {
+    color: brown;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    background-color: brown;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    background-color: brown;
+    color: white;
+    padding: 20px;
+}
