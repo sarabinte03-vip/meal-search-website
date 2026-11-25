@@ -1,92 +1,17 @@
+<input type="text" id="mealName" placeholder="Enter meal name">
 
-<!DOCTYPE html>
-<html lang="en">
+<input type="number" id="mealLimit" value="5" min="1">
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>Meal Search Website</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <h1>Meal Search Website</h1>
-
-    <script src="script.js"></script>
-
-</body>
-
-</html>
-
-<body>
-
-    <header>
-
-        <h1>Meal Search Website</h1>
-
-        <p>Find Your Favourite Meals</p>
-
-    </header>
-
-    <nav>
-
-        <a href="#">Home</a>
-
-        <a href="#search">Search Meals</a>
-
-        <a href="#footer">About</a>
-
-    </nav>
-
-    <main>
-
-        <h2>Welcome to Meal Search</h2>
-
-    </main>
-
-<h2 id="search">Search Your Meal</h2>
-
-<input
-    type="text"
-    id="mealName"
-    placeholder="Enter Meal Name"
->
-<input type="number"
-id="mealLimit"
-placeholder="Number of meals"
-value="5"
-min="1">
-
-<button onclick="searchMeal()">
-    Search Meal
-</button>
+<button onclick="searchMeal()">Search Meal</button>
 
 <h2>Meal Information</h2>
 
-<div id="showMeals">
-    <button id="showAllBtn"
+<div id="showMeals"></div>
+
+<button id="showAllBtn"
 onclick="showAllMeals()"
 style="display:none;">
 
 SHOW ALL
-
+<script src="script.js"></script>
 </button>
-
-</div>
-
-
-    <footer id="footer">
-
-        <h3>Meal Search Website</h3>
-
-        <p>Powered by TheMealDB API</p>
-
-        <p>Copyright 2026</p>
-
-    </footer>
-
-    <script src="script.js"></script>
-
-</body>

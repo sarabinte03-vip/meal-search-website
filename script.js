@@ -1,55 +1,27 @@
 
+
 var allMeals = [];
-function searchMeal() {
-
-    var name = document.getElementById("mealName").value;
-
-    var web = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + name;
-
-    fetch(web)
-
-    .then(response => response.json())
-
-    .then(data => {
-
-        console.log(data);
-
-    })
-
-    .catch(error => {
-
-        console.log(error);
-
-    });
-
-}
-
 
 function searchMeal() {
 
     var name = document.getElementById("mealName").value;
 
-    var mealContainer =
-    document.getElementById("showMeals");
+    var mealContainer = document.getElementById("showMeals");
+
+    var limitInput = document.getElementById("mealLimit");
 
     mealContainer.innerHTML = "";
 
-    document.getElementById("showAllBtn").style.display =
-    "none";
+    document.getElementById("showAllBtn").style.display = "none";
 
     if (name.trim() == "") {
-
         alert("Please enter a meal name");
-
         return;
-
     }
 
     mealContainer.innerHTML = "Loading meals...";
 
-    var web =
-    "https://www.themealdb.com/api/json/v1/1/search.php?s="
-    + encodeURIComponent(name);
+    var web = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + encodeURIComponent(name);
 
     fetch(web)
 
@@ -60,9 +32,7 @@ function searchMeal() {
         if (data.meals == null) {
 
             mealContainer.innerHTML = "No Meal Found";
-
             allMeals = [];
-
             return;
 
         }
@@ -76,38 +46,18 @@ function searchMeal() {
     .catch(error => {
 
         console.log(error);
-
-        mealContainer.innerHTML =
-        "Unable to fetch meals. Please try again.";
+        mealContainer.innerHTML = "Unable to fetch meals";
 
     });
 
 }
-
-
-       allMeals = data.meals;
-       moreSteps(allMeals);
-
-    })
-
-    .catch(error => {
-
-        console.log(error);
-
-    });
-
-}
-
 
 
 function moreSteps(data) {
 
-    var mealContainer =
-    document.getElementById("showMeals");
+    var mealContainer = document.getElementById("showMeals");
 
-    var limit = parseInt(
-        document.getElementById("mealLimit").value
-    );
+    var limit = parseInt(document.getElementById("mealLimit").value);
 
     if (isNaN(limit) || limit < 1) {
         limit = 5;
@@ -119,18 +69,17 @@ function moreSteps(data) {
 
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML =
         newDiv.classList.add("format");
+
+        newDiv.innerHTML =
 
         "<h2>" + data[a].strMeal + "</h2>" +
 
         "<p>Meal ID: " + data[a].idMeal + "</p>" +
 
-        "<img src='" + data[a].strMealThumb +
-        "' width='250'>" +
+        "<img src='" + data[a].strMealThumb + "' width='250'>" +
 
-        "<p><b>Meal Title:</b> " +
-        data[a].strMeal + "</p>" +
+        "<p><b>Meal Title:</b> " + data[a].strMeal + "</p>" +
 
         "<p><b>Cooking Instructions:</b></p>" +
 
@@ -142,22 +91,16 @@ function moreSteps(data) {
 
     if (limit < data.length) {
 
-        document.getElementById("showAllBtn").style.display =
-        "inline-block";
-
-    } else {
-
-        document.getElementById("showAllBtn").style.display =
-        "none";
+        document.getElementById("showAllBtn").style.display = "inline-block";
 
     }
 
 }
 
+
 function showAllMeals() {
 
-    var mealContainer =
-    document.getElementById("showMeals");
+    var mealContainer = document.getElementById("showMeals");
 
     mealContainer.innerHTML = "";
 
@@ -165,31 +108,26 @@ function showAllMeals() {
 
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML =
         newDiv.classList.add("format");
+
+        newDiv.innerHTML =
+
         "<h2>" + allMeals[a].strMeal + "</h2>" +
 
-        "<p>Meal ID: " +
-        allMeals[a].idMeal + "</p>" +
+        "<p>Meal ID: " + allMeals[a].idMeal + "</p>" +
 
-        "<img src='" +
-        allMeals[a].strMealThumb +
-        "' width='250'>" +
+        "<img src='" + allMeals[a].strMealThumb + "' width='250'>" +
 
-        "<p><b>Meal Title:</b> " +
-        allMeals[a].strMeal + "</p>" +
+        "<p><b>Meal Title:</b> " + allMeals[a].strMeal + "</p>" +
 
         "<p><b>Cooking Instructions:</b></p>" +
 
-        "<p>" +
-        allMeals[a].strInstructions +
-        "</p>";
+        "<p>" + allMeals[a].strInstructions + "</p>";
 
         mealContainer.appendChild(newDiv);
 
     }
 
-    document.getElementById("showAllBtn").style.display =
-    "none";
+    document.getElementById("showAllBtn").style.display = "none";
 
 }
