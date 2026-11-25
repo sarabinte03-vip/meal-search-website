@@ -120,6 +120,7 @@ function moreSteps(data) {
         var newDiv = document.createElement("div");
 
         newDiv.innerHTML =
+        newDiv.classList.add("format");
 
         "<h2>" + data[a].strMeal + "</h2>" +
 
@@ -165,7 +166,7 @@ function showAllMeals() {
         var newDiv = document.createElement("div");
 
         newDiv.innerHTML =
-
+        newDiv.classList.add("format");
         "<h2>" + allMeals[a].strMeal + "</h2>" +
 
         "<p>Meal ID: " +
