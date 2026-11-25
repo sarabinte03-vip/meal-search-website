@@ -114,3 +114,43 @@ function moreSteps(data) {
     }
 
 }
+
+function showAllMeals() {
+
+    var mealContainer =
+    document.getElementById("showMeals");
+
+    mealContainer.innerHTML = "";
+
+    for (var a = 0; a < allMeals.length; a++) {
+
+        var newDiv = document.createElement("div");
+
+        newDiv.innerHTML =
+
+        "<h2>" + allMeals[a].strMeal + "</h2>" +
+
+        "<p>Meal ID: " +
+        allMeals[a].idMeal + "</p>" +
+
+        "<img src='" +
+        allMeals[a].strMealThumb +
+        "' width='250'>" +
+
+        "<p><b>Meal Title:</b> " +
+        allMeals[a].strMeal + "</p>" +
+
+        "<p><b>Cooking Instructions:</b></p>" +
+
+        "<p>" +
+        allMeals[a].strInstructions +
+        "</p>";
+
+        mealContainer.appendChild(newDiv);
+
+    }
+
+    document.getElementById("showAllBtn").style.display =
+    "none";
+
+}
