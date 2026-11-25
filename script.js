@@ -34,6 +34,7 @@ function searchMeal() {
             mealContainer.innerHTML = "No Meal Found";
             allMeals = [];
             return;
+            console.log(data);
 
         }
 
